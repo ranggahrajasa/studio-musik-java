@@ -1,81 +1,81 @@
 package com.mycompany.Studio;
 
 /**
- * Kelas representasi instrumen Keyboard yang merupakan turunan dari
- * {@link AlatMusik} serta mengimplementasikan interface {@link PerluListrik}.
+ * Class representing a Keyboard instrument, subclass of
+ * {@link MusicalInstrument} and implementing the {@link Powerable} interface.
  *
  * @author Ranggah Rajasa Rudiwangsa
  * @version 1.0
  */
-public class Keyboard extends AlatMusik implements PerluListrik {
+public class Keyboard extends MusicalInstrument implements Powerable {
 
     /**
-     * Jumlah tuts pada keyboard
+     * Number of physical keys on the keyboard
      */
-    private final int jumlahTuts;
+    private final int keyCount;
 
     /**
-     * Konstruktor untuk membuat objek Keyboard baru.
+     * Constructor to create a new Keyboard object.
      *
-     * @param namaAlat Nama model keyboard
-     * @param hargaSewa Biaya sewa per jam (Rp)
-     * @param jumlahTuts Jumlah tuts fisik keyboard
-     * @param durasiSewa Durasi peminjaman (jam)
+     * @param instrumentName Keyboard model name
+     * @param rentalPrice Rental price per hour (IDR)
+     * @param keyCount Total physical keys
+     * @param rentalDuration Rental duration (hours)
      */
-    public Keyboard(String namaAlat, int hargaSewa, int jumlahTuts, int durasiSewa) {
-        super(namaAlat, hargaSewa, durasiSewa);
-        this.jumlahTuts = jumlahTuts;
+    public Keyboard(String instrumentName, int rentalPrice, int keyCount, int rentalDuration) {
+        super(instrumentName, rentalPrice, rentalDuration);
+        this.keyCount = keyCount;
     }
 
     /**
-     * Simulasi suara instrumen keyboard.
+     * Simulates the sound of a keyboard instrument.
      */
-    public void ting() {
-        System.out.println("Alat musik bernama " + namaAlat + " berbunyi TINGGG dan memiliki jumlah tuts sebanyak " + jumlahTuts + " tuts.");
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void tampilkanInfo() {
-        super.tampilkanInfo();
-        System.out.println("Catatan tambahan: Ini adalah alat musik yang dimainkan dengan cara dipencet.");
+    public void chime() {
+        System.out.println("Instrument named " + instrumentName + " plays TINGGG and features " + keyCount + " keys.");
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void mainkan() {
-        System.out.print("Tekan tuts keyboard...");
+    public void displayInfo() {
+        super.displayInfo();
+        System.out.println("Additional note: This is a key-triggered instrument.");
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void colokListrik() {
-        System.out.println(namaAlat + " berhasil dicolok ke stopkontak studio.");
+    public void play() {
+        System.out.print("Pressing keyboard keys...");
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void plugIn() {
+        System.out.println(instrumentName + " successfully plugged into the studio outlet.");
     }
 
     /**
      * {@inheritDoc}
      *
-     * @return Konsumsi daya tetap 45 Watt
+     * @return Fixed power consumption of 45 Watts
      */
     @Override
-    public int getDayaWatt() {
+    public int getWattage() {
         return 45;
     }
 
     /**
      * {@inheritDoc}
      *
-     * @return Tarif tetap berdasarkan {@link PerluListrik#TARIF_PER_WATT}
+     * @return Fixed rate based on {@link Powerable#RATE_PER_WATT}
      */
     @Override
-    public int tarifPerWatt() {
-        return TARIF_PER_WATT;
+    public int getRatePerWatt() {
+        return RATE_PER_WATT;
     }
 }
