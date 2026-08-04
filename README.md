@@ -30,3 +30,5 @@ Proyek ini mengimplementasikan prinsip-prinsip Object-Oriented Programming:
 1. Clone repositori ini:
    ```bash
    git clone [https://github.com/ranggahrajasa/studio-musik-java.git](https://github.com/ranggahrajasa/studio-musik-java.git)
+2. Buka proyek menggunakan NetBeans / IntelliJ IDEA / VS Code.
+3. Jalankan file utama: com.mycompany.Studio.MainInventaris.java.
