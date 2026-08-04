@@ -1,34 +1,53 @@
-# 🎸 Studio Musik Management System (Java Console App)
+# 🎸 Music Studio Management System
 
-Sistem Informasi Manajemen Sewa dan Operasional Studio Musik berbasis **Java Console Application**. Proyek ini dirancang untuk mensimulasikan pendataan inventaris, pemilihan model instrumen via preset, pencarian katalog cepat, hingga kalkulasi otomatis estimasi tagihan listrik operasional studio.
-
----
-
-## 🛠️ Fitur Utama
-- **Preset Model via Enum:** Pemilihan instrumen (`ModelGitar`, `ModelKeyboard`) menggunakan enum ber-atribut untuk mencegah kesalahan input manual.
-- **Pencarian Katalog Cepat:** Fitur pencarian instrumen terintegrasi menggunakan struktur data `HashMap` berbasis kode pendaftaran.
-- **Kalkulasi Fungsional (Stream API):** Perhitungan total biaya rental dan daya konsumsi listrik secara fungsional menggunakan Java Stream API.
-- **Input Validation & Exception Handling:** Penanganan kesalahan input interaktif untuk menjamin kestabilan jalannya program.
+A Java-based CLI application designed to streamline music studio rental operations, inventory management, preset instrument selection, and automated utility cost estimation.
 
 ---
 
-## 🏗️ Arsitektur & Pola Desain (OOP)
-Proyek ini mengimplementasikan prinsip-prinsip Object-Oriented Programming:
-- **Abstraction & Inheritance:** `AlatMusik` sebagai *abstract class* induk bagi `Gitar` dan `Keyboard`.
-- **Interface:** `PerluListrik` sebagai kontrak bagi instrumen yang membutuhkan daya listrik.
-- **Polymorphism:** Penanganan tipe objek dinamis pada eksekusi runtime.
-- **Encapsulation:** Penguncian atribut sensitif menggunakan akses kontrol dan method *getter/setter*.
+## 🛠️ Key Features
+- **Preset Model via Enums:** Standardized instrument selection (`GuitarModel`, `KeyboardModel`) using parameterized Enums to enforce data integrity and eliminate manual entry errors.
+- **Fast Catalog Search:** Integrated O(1) lookup mechanism utilizing a `HashMap` data structure based on registration codes.
+- **Functional Calculations (Stream API):** Functional data aggregation for total rental revenue and operational electricity costs via Java Stream API (`mapToInt`, `filter`, `sum`).
+- **Defensive Input Validation:** Interactive exception handling (`try-catch`) protecting user input flows from runtime type mismatch errors.
 
 ---
 
-## 👨‍💻 Developer
-**Ranggah Rajasa Rudiwangsa**
+## 🏗️ Architecture & OOP Design Patterns
+Built on Object-Oriented Programming (OOP) best practices and clean code principles:
+- **Abstraction & Inheritance:** `MusicalInstrument` serves as the abstract base class for `Guitar` and `Keyboard`.
+- **Interface Segregation:** `Powerable` defines the contract for electrical-dependent instruments.
+- **Polymorphism:** Dynamic runtime method invocation and type checking (`instanceof`).
+- **Encapsulation:** Restricted member access with immutability where applicable and clean accessor methods.
 
 ---
 
-## 🚀 Cara Menjalankan Program
-1. Clone repositori ini:
+## 🛠️ Tech Stack & Requirements
+- **Language:** Java 8+
+- **Build / IDE Compatibility:** NetBeans / IntelliJ IDEA / VS Code / Eclipse
+- **Core Libraries:** Java Collections Framework, Java Stream API
+
+---
+
+## 👨‍💻 Author
+**Ranggah Rajasa Rudiwangsa**  
+- GitHub: [@ranggahrajasa](https://github.com/ranggahrajasa)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+Make sure you have **JDK 8** or higher installed on your system.
+
+### Installation & Execution
+1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/ranggahrajasa/studio-musik-java.git](https://github.com/ranggahrajasa/studio-musik-java.git)
-2. Buka proyek menggunakan NetBeans / IntelliJ IDEA / VS Code.
-3. Jalankan file utama: com.mycompany.Studio.MainInventaris.java.
+   git clone https://github.com/ranggahrajasa/studio-musik-java.git
+
+2. **Navigate to the project directory:**
+   ```bash
+   cd studio-musik-java
+
+3. **Open in your preferred IDE and run the main entry point class:**
+   ``` bash
+   com.mycompany.Studio.MainInventory.java
