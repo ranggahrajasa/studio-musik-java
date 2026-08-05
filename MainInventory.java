@@ -38,6 +38,32 @@ public class MainInventory {
         }
     }
 
+    public static int readValidRentalDuration(Scanner input, String prompt) {
+        while (true) {
+            try {
+                System.out.println(prompt);
+                int duration = input.nextInt();
+                input.nextLine();
+
+                if (duration <= 0) {
+                    throw new InvalidRentalDurationException("[BUSINESS ERROR] Duration must be atleast 1 hour!");
+                }
+                if (duration > 12) {
+                    throw new InvalidRentalDurationException("[BUSINESS ERROR] Maximun rental duration is 12 hours per transaction!");
+                }
+                return duration;
+
+            } catch (InvalidRentalDurationException e) {
+                System.out.println(e.getMessage()
+                );
+            } catch (Exception e) {
+                System.out.println("[ERROR] Input must be a valid integer! Please try again.");
+                input.nextLine();
+            }
+        }
+
+    }
+
     /**
      * Application main execution flow.
      *
@@ -106,7 +132,7 @@ public class MainInventory {
                     }
                     int rentalPrice = guitarModel.getRentalPrice();
                     int stringCount = guitarModel.getStringCount();
-                    int rentalDuration = readValidInteger(input, "Enter rental duration (hours): ");
+                    int rentalDuration = readValidRentalDuration(input, "Enter rental duration (hours): ");
                     instrumentCodes.add(String.format("GTR-%02d", guitarIndex));
                     studioRack.add(new Guitar(guitarModel.getModelName(), rentalPrice, stringCount, rentalDuration));
                     studioCatalog.put(instrumentCodes.get(instrumentIndex - 1), studioRack.get(instrumentIndex - 1));
@@ -137,7 +163,7 @@ public class MainInventory {
                     }
                     int rentalPrice = keyboardModel.getRentalPrice();
                     int keyCount = keyboardModel.getKeyCount();
-                    int rentalDuration = readValidInteger(input, "Enter rental duration (hours): ");
+                    int rentalDuration = readValidRentalDuration(input, "Enter rental duration (hours): ");
                     instrumentCodes.add(String.format("KBD-%02d", keyboardIndex));
                     studioRack.add(new Keyboard(keyboardModel.getModelName(), rentalPrice, keyCount, rentalDuration));
                     studioCatalog.put(instrumentCodes.get(instrumentIndex - 1), studioRack.get(instrumentIndex - 1));
