@@ -231,5 +231,7 @@ public class MainInventory {
         }
 
         manager.printAcousticInstruments(studioRack);
+
+        manager.saveReceiptToFile(studioRack, instrumentCodes, "studio_receipt.txt");
     }
 }

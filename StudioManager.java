@@ -5,16 +5,20 @@ import java.util.List;
 /**
  * Operational manager and financial calculator for Music Studio operations.
  * Utilizes Java Stream API for functional and efficient data processing.
- * 
+ *
  * @author Ranggah Rajasa Rudiwangsa
  * @version 1.0
  */
+import java.io.FileWriter;
+import java.io.BufferedWriter;
+import java.io.IOException;
+
 public class StudioManager {
 
     /**
      * Calculates total accumulated rental fees for all registered instruments,
      * including maintenance/extra fees per specification.
-     * 
+     *
      * @param rack List of rented musical instruments
      * @return Total overall rental cost (IDR)
      */
@@ -35,7 +39,7 @@ public class StudioManager {
 
     /**
      * Calculates total electricity utility bill for powered instruments.
-     * 
+     *
      * @param rack List of musical instruments
      * @return Estimated total electricity bill (IDR)
      */
@@ -51,7 +55,7 @@ public class StudioManager {
 
     /**
      * Verifies grid connection for all power-dependent devices.
-     * 
+     *
      * @param outletList List of powered devices
      */
     public void checkAllPowerConnections(List<Powerable> outletList) {
@@ -62,12 +66,53 @@ public class StudioManager {
 
     /**
      * Filters and prints all acoustic / non-powered instruments.
-     * 
+     *
      * @param rack List of musical instruments
      */
     public void printAcousticInstruments(List<MusicalInstrument> rack) {
         rack.stream()
                 .filter(instrument -> !(instrument instanceof Powerable))
                 .forEach(instrument -> System.out.println("Acoustic Instrument: " + instrument.instrumentName));
+    }
+
+    public void saveReceiptToFile(List<MusicalInstrument> rack, List<String> instrumentCodes, String fileName) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true))) {
+            writer.write("============================================");
+            writer.newLine();
+            writer.write("       RANGGAH MUSIC STUDIO RECEIPT        ");
+            writer.newLine();
+            writer.write("============================================");
+            writer.newLine();
+            int index = 0;
+
+            for (MusicalInstrument instrument : rack) {
+                String logTransaksi = String.format("[%s] %s - Duration: %d hr(s) - Fee: IDR %d",
+                        instrumentCodes.get(index),
+                        instrument.instrumentName,
+                        instrument.rentalDuration,
+                        instrument.rentalPrice * instrument.rentalDuration);
+
+                writer.write(logTransaksi);
+                writer.newLine();
+                index++;
+            }
+            int totalRevenue = calculateTotalRental(rack);
+            int totalElectricity = calculateTotalElectricityBill(rack);
+            writer.write("--------------------------------------------");
+            writer.newLine();
+
+            writer.write("Total Revenue     : IDR " + totalRevenue);
+            writer.newLine();
+            writer.write("Electricity Cost  : IDR " + totalElectricity);
+            writer.newLine();
+            writer.write("============================================");
+            writer.newLine();
+            writer.newLine();
+            writer.newLine();
+
+            System.out.println("\n[SYSTEM SUCCESS] Transaction receipt successfully saved to '" + fileName + "'!");
+        } catch (IOException e) {
+            System.out.println("[FILE ERROR] Failed to write receipt file: " + e.getMessage());
+        }
     }
 }
