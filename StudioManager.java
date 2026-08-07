@@ -1,7 +1,11 @@
 package com.mycompany.Studio;
 
 import java.util.List;
-
+import java.io.FileWriter;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 /**
  * Operational manager and financial calculator for Music Studio operations.
  * Utilizes Java Stream API for functional and efficient data processing.
@@ -9,9 +13,6 @@ import java.util.List;
  * @author Ranggah Rajasa Rudiwangsa
  * @version 1.0
  */
-import java.io.FileWriter;
-import java.io.BufferedWriter;
-import java.io.IOException;
 
 public class StudioManager {
 
@@ -76,12 +77,19 @@ public class StudioManager {
     }
 
     public void saveReceiptToFile(List<MusicalInstrument> rack, List<String> instrumentCodes, String fileName) {
+        LocalDateTime localTimeData = LocalDateTime.now();
+        DateTimeFormatter showTimeFormat = DateTimeFormatter.ofPattern("dd-MM-yy HH-mm-ss");
+        String transactionTimeFormatted = localTimeData.format(showTimeFormat);
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName, true))) {
             writer.write("============================================");
             writer.newLine();
             writer.write("       RANGGAH MUSIC STUDIO RECEIPT        ");
             writer.newLine();
             writer.write("============================================");
+            writer.newLine();
+            writer.write("Transaction Date : " + localTimeData.format(showTimeFormat));
+            writer.newLine();
+            writer.write("--------------------------------------------");
             writer.newLine();
             int index = 0;
 
