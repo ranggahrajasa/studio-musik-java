@@ -54,8 +54,7 @@ public class MainInventory {
                 return duration;
 
             } catch (InvalidRentalDurationException e) {
-                System.out.println(e.getMessage()
-                );
+                System.out.println(e.getMessage());
             } catch (Exception e) {
                 System.out.println("[ERROR] Input must be a valid integer! Please try again.");
                 input.nextLine();
