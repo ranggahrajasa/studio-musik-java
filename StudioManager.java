@@ -1,6 +1,7 @@
 package com.mycompany.Studio;
 
 import java.util.List;
+import java.util.ArrayList;
 import java.io.FileWriter;
 import java.io.BufferedWriter;
 import java.io.IOException;
@@ -77,6 +78,13 @@ public class StudioManager {
     }
 
     public void saveReceiptToFile(List<MusicalInstrument> rack, List<String> instrumentCodes, String fileName) {
+        List<ReceiptLog> receiptLogs = new ArrayList<>();
+        for (int i = 0; i < rack.size(); i++){
+            MusicalInstrument instrument = rack.get(i);
+            int totalFee = instrument.rentalPrice * instrument.rentalDuration;
+            
+            receiptLogs.add(new ReceiptLog(instrumentCodes.get(i), instrument.instrumentName, instrument.rentalDuration, totalFee));
+        }
         LocalDateTime localTimeData = LocalDateTime.now();
         DateTimeFormatter showTimeFormat = DateTimeFormatter.ofPattern("dd-MM-yy HH-mm-ss");
         String transactionTimeFormatted = localTimeData.format(showTimeFormat);
@@ -93,12 +101,12 @@ public class StudioManager {
             writer.newLine();
             int index = 0;
 
-            for (MusicalInstrument instrument : rack) {
+            for (ReceiptLog log : receiptLogs) {
                 String logTransaksi = String.format("[%s] %s - Duration: %d hr(s) - Fee: IDR %d",
-                        instrumentCodes.get(index),
-                        instrument.instrumentName,
-                        instrument.rentalDuration,
-                        instrument.rentalPrice * instrument.rentalDuration);
+                        log.code(),
+                        log.name(),
+                        log.duration(),
+                        log.fee());
 
                 writer.write(logTransaksi);
                 writer.newLine();
