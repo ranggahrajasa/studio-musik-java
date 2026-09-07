@@ -8,6 +8,6 @@ package com.mycompany.Studio;
  *
  * @author Ranggah Rajasa Rudiwangsa
  */
-public record ReceiptLog(String code) {
+public record ReceiptLog(String code, String name, int duration, int fee) {
 
 }
